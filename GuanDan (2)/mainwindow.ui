@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+  <class>MainWindow</class>
+  <widget class="QMainWindow" name="MainWindow">
+    <property name="geometry">
+      <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>1200</width>
+        <height>800</height>
+      </rect>
+    </property>
+    <property name="windowTitle">
+      <string>掼蛋</string>
+    </property>
+
+    <!-- Central Widget -->
+    <widget class="QWidget" name="centralwidget">
+      <layout class="QVBoxLayout" name="verticalLayout">
+
+        <item>
+          <layout class="QHBoxLayout" name="topLayout">
+            <item>
+              <widget class="QLabel" name="labelHint">
+                <property name="text">
+                  <string>当前轮到玩家: 1</string>
+                </property>
+              </widget>
+            </item>
+            <item>
+              <widget class="QLabel" name="labelMultiplier">
+                <property name="text">
+                  <string>当前倍数：1</string>
+                </property>
+              </widget>
+            </item>
+            <item>
+              <widget class="QPushButton" name="btnSettings">
+                <property name="text">
+                  <string>设置</string>
+                </property>
+              </widget>
+            </item>
+            <item>
+              <widget class="QPushButton" name="btnSound">
+                <property name="text">
+                  <string>关闭音效</string>
+                </property>
+              </widget>
+            </item>
+          </layout>
+        </item>
+
+        <item>
+          <layout class="QHBoxLayout" name="mainLayout">
+            <!-- Left: Remaining Cards -->
+            <item>
+              <layout class="QVBoxLayout" name="leftLayout">
+                <item>
+                  <widget class="QLabel" name="labelRemaining">
+                    <property name="text">
+                      <string>剩余牌数</string>
+                    </property>
+                  </widget>
+                </item>
+                <item>
+                  <widget class="QListWidget" name="listWidgetRemaining">
+                    <property name="minimumSize">
+                      <size>
+                        <width>200</width>
+                        <height>300</height>
+                      </size>
+                    </property>
+                  </widget>
+                </item>
+                <item>
+                  <widget class="QLabel" name="labelRank">
+                    <property name="text">
+                      <string>排行榜</string>
+                    </property>
+                  </widget>
+                </item>
+                <item>
+                  <widget class="QListWidget" name="listWidgetRank">
+                    <property name="minimumSize">
+                      <size>
+                        <width>200</width>
+                        <height>200</height>
+                      </size>
+                    </property>
+                  </widget>
+                </item>
+              </layout>
+            </item>
+
+            <!-- Center: Current Play and Hand -->
+            <item>
+              <layout class="QVBoxLayout" name="centerLayout">
+
+                <!-- AI players -->
+                <item>
+                  <layout class="QHBoxLayout" name="aiPlayersLayout">
+                    <item>
+                      <widget class="QLabel" name="labelAI1">
+                        <property name="text">
+                          <string>AI 1</string>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget class="QLabel" name="labelAI2">
+                        <property name="text">
+                          <string>AI 2</string>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget class="QLabel" name="labelAI3">
+                        <property name="text">
+                          <string>AI 3</string>
+                        </property>
+                      </widget>
+                    </item>
+                  </layout>
+                </item>
+
+                <item>
+                  <widget class="QListWidget" name="listWidgetCurrentPlay">
+                    <property name="minimumSize">
+                      <size>
+                        <width>400</width>
+                        <height>200</height>
+                      </size>
+                    </property>
+                  </widget>
+                </item>
+
+                <item>
+                  <widget class="QListWidget" name="listWidgetHand">
+                    <property name="flow">
+                      <enum>QListView::LeftToRight</enum>
+                    </property>
+                    <property name="minimumSize">
+                      <size>
+                        <width>800</width>
+                        <height>150</height>
+                      </size>
+                    </property>
+                  </widget>
+                </item>
+
+              </layout>
+            </item>
+
+            <!-- Right: Control Buttons -->
+            <item>
+              <layout class="QVBoxLayout" name="rightControlLayout">
+
+                <item>
+                  <widget class="QPushButton" name="btnPlay">
+                    <property name="minimumSize">
+                      <size>
+                        <width>100</width>
+                        <height>40</height>
+                      </size>
+                    </property>
+                    <property name="text">
+                      <string>出牌</string>
+                    </property>
+                  </widget>
+                </item>
+
+                <item>
+                  <widget class="QPushButton" name="btnPass">
+                    <property name="minimumSize">
+                      <size>
+                        <width>100</width>
+                        <height>40</height>
+                      </size>
+                    </property>
+                    <property name="text">
+                      <string>跳过</string>
+                    </property>
+                  </widget>
+                </item>
+
+                <item>
+                  <widget class="QPushButton" name="btnHint">
+                    <property name="minimumSize">
+                      <size>
+                        <width>100</width>
+                        <height>40</height>
+                      </size>
+                    </property>
+                    <property name="text">
+                      <string>提示</string>
+                    </property>
+                  </widget>
+                </item>
+
+              </layout>
+            </item>
+
+          </layout>
+        </item>
+
+      </layout>
+    </widget>
+
+    <!-- Menu Bar -->
+    <widget class="QMenuBar" name="menubar">
+      <property name="geometry">
+        <rect>
+          <x>0</x>
+          <y>0</y>
+          <width>1200</width>
+          <height>22</height>
+        </rect>
+      </property>
+      <widget class="QMenu" name="menuGame">
+        <property name="title">
+          <string>游戏</string>
+        </property>
+        <addaction name="actionNewGame"/>
+        <addaction name="actionRules"/>
+        <addaction name="separator"/>
+        <addaction name="actionExit"/>
+      </widget>
+      <addaction name="menuGame"/>
+    </widget>
+
+    <!-- Status Bar -->
+    <widget class="QStatusBar" name="statusbar"/>
+
+    <action name="actionNewGame">
+      <property name="text">
+        <string>新游戏</string>
+      </property>
+    </action>
+
+    <action name="actionRules">
+      <property name="text">
+        <string>规则说明</string>
+      </property>
+    </action>
+
+    <action name="actionExit">
+      <property name="text">
+        <string>退出</string>
+      </property>
+    </action>
+
+  </widget>
+
+  <resources/>
+  <connections/>
+</ui>
